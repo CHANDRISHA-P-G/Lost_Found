@@ -1,0 +1,28 @@
+name: PR Check
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install dependencies (server)
+        run: npm install --prefix server
+
+      - name: Install dependencies (client)
+        run: npm install --prefix client
+
+      - name: Dummy Test
+        run: echo "✅ Workflow ran successfully – no tests configured yet"
