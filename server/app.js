@@ -6,7 +6,10 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 
 import userRoutes from './routes/userRoutes.js';
-import itemRoutes from './routes/itemRoutes.js';
+import itemRoutes from './routes/ItemRoutes.js';
+import authRoutes from "./routes/Auth.js";
+import Chat from "./routes/Chat.js";
+import chatRoutes from "./routes/ChatRoutes.js";
 
 dotenv.config();
 
@@ -16,8 +19,6 @@ const app = express();
 app.use(express.json());
 app.use(morgan('dev'));
 app.use(cookieParser());
-app.use("/Items", itemRoutes);
-
 
 
 // CORS middleware
@@ -29,6 +30,10 @@ app.use(cors({
 // Routes
 app.use("/api/users", userRoutes);
 app.use("/api/items", itemRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/chat/old", Chat);
+app.use("/api/chat", chatRoutes);
+
 
 // Database + Server
 const PORT = process.env.PORT || 5000;

@@ -2,14 +2,14 @@ import mongoose from "mongoose";
 
 const itemSchema = new mongoose.Schema({
   name: { type: String, required: true },
-  description: { type: String, required: true },
-  type: { type: String, required: true },
-  location: { type: String, required: true },
-  date: { type: String, required: true },
-  number: { type: String, required: true },
-  img: [{ type: String }], // multiple images
-  userId: { type: String }, // optional
-});
+  description: { type: String },
+  type: { type: String, enum: ["Lost", "Found"], required: true },
+  location: { type: String },
+  date: { type: String },
+  number: { type: String },
+  img: [{ type: String }],
+  userId: { type: String, required: true },
+}, { timestamps: true });
 
 const Item = mongoose.model("Item", itemSchema);
 

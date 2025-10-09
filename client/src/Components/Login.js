@@ -15,7 +15,7 @@ function Login() {
     };
 
     axios
-      .post("http://localhost:5000/api/users/login", payload)
+      .post("http://localhost:5000/api/auth/login", payload)
       .then((response) => {
         setLoading(false);
         if (response.data.user) {
@@ -99,6 +99,10 @@ function Login() {
           {/* Footer Info */}
           <Stack justifyContent="center" direction="row" gap="10px" mb="1rem">
             <Typography fontSize="16px">Use your credentials to log in.</Typography>
+            <Typography fontSize="16px">
+  Don’t have an account? <a href="/sign-up">Sign Up</a>
+</Typography>
+
           </Stack>
         </Stack>
       </Stack>

@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import axios from "axios";
-//import { motion } from 'framer-motion';
 import { toast } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import {
@@ -79,7 +78,7 @@ const LostItem = () => {
       );
 
       const newItem = { ...values, img: urls, userId: getUserId() };
-      await axios.post('http://localhost:5000/api/items/newItem', newItem, config)
+      await axios.post('http://localhost:5000/api/items/newItem', newItem, config);
 
       toast.success("Item listed successfully!", { position: "bottom-right", autoClose: 2000 });
       setLoading(false);
@@ -151,14 +150,17 @@ const LostItem = () => {
                     size="small"
                   />
 
+                  {/* Updated Date Field */}
                   <TextField
                     label="Date"
                     name="date"
+                    type="date"                   // <-- show calendar picker
                     value={values.date}
                     onChange={handleChange}
                     fullWidth
                     required
                     size="small"
+                    InputLabelProps={{ shrink: true }} // <-- keeps label above field
                   />
 
                   <TextField
